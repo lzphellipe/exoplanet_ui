@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Exoplanet Hunter - NASA Space Apps Challenge</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <div class="space-background">
+        <div class="black-hole" aria-hidden="true">
+            <div class="black-hole-core"></div>
+            <div class="accretion-disk">
+                <div class="disk-ring"></div>
+                <div class="disk-ring"></div>
+                <div class="disk-ring"></div>
+            </div>
+        </div>
+        <div class="particles" id="particles" aria-hidden="true"></div>
+    </div>
+
+    <div class="loading-overlay" id="loading" style="display: none;">
+        <div class="spinner"></div>
+        <p>Connecting to API and processing...</p>
+    </div>
+
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon" aria-hidden="true">
+                    <div class="orbit orbit-1"></div>
+                    <div class="orbit orbit-2"></div>
+                    <div class="planet-core"></div>
+                </div>
+                <h1>Exoplanet Hunter</h1>
+            </div>
+            <nav>
+                <button type="button" onclick="showSection('mission')">Mission & Operations</button> 
+                <button type="button" onclick="showSection('confirmedPlanetsSection')">Confirmed Planets</button>
+                <button type="button" onclick="showSection('detailedStatsSection')">Detailed Stats</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        <section class="hero content-section" id="mission">
+            <h2 class="hero-title">Into the Unknown</h2>
+            <p class="hero-subtitle">
+                This solution uses Machine Learning to identify and classify exoplanets, analyzing data from the TESS and Kepler missions.
+            </p>
+
+            <div class="hero-stats" role="list" aria-label="Key statistics">
+                <div class="stat-card" role="listitem">
+                    <div class="stat-value" id="planetCount">0</div>
+                    <div class="stat-label">Confirmed Exoplanets</div>
+                </div>
+                <div class="stat-card" role="listitem">
+                    <div class="stat-value" id="modelAccuracy">0%</div>
+                    <div class="stat-label">Model Accuracy</div>
+                </div>
+                <div class="stat-card" role="listitem">
+                    <div class="stat-value" id="predictions">0</div>
+                    <div class="stat-label">Analyses Completed</div>
+                </div>
+            </div>
+
+            <section class="mission-briefing" id="briefingSection">
+                <div class="briefing-header">
+                    <div class="briefing-icon" aria-hidden="true">◈</div>
+                    <h3 class="briefing-title">Mission Briefing</h3>
+                </div>
+                <div class="briefing-content">
+                    <p>
+                        Integrated system with a dedicated Flask backend for astronomical data processing. The core uses LightGBM and Lightkurve for light curve analysis.
+                    </p>
+                </div>
+            </section>
+            
+            <div class="action-grid" role="region" aria-label="Main actions">
+                <div class="action-card" role="button" tabindex="0">
+                    <div class="action-number">01</div>
+                    <h3 class="action-title">Data Collection</h3>
+                    <p class="action-description">
+                        Initiates the fetching and initial processing of raw Kepler/TESS data.
+                    </p>
+                    <button class="action-button" type="button" id="fetch-data-button">Start Collection</button>
+                </div>
+                <div class="action-card" role="button" tabindex="0">
+                    <div class="action-number">02</div>
+                    <h3 class="action-title">ML Model Training</h3>
+                    <p class="action-description">
+                        Executes the Machine Learning pipeline and trains the detection model.
+                    </p>
+                    <button class="action-button" type="button" id="train-model-button">Train Model</button>
+                </div>
+                <div class="action-card" role="button" tabindex="0">
+                    <div class="action-number">03</div>
+                    <h3 class="action-title">Candidate Analysis</h3>
+                    <p class="action-description">
+                        Classifies new Kepler Object of Interest (KOI) candidates using the trained model.
+                    </p>
+                    <button class="action-button" type="button" id="analyze-candidate-button">Analyze Data</button>
+                </div>
+            </div>
+
+            <section class="data-terminal mission-terminal" id="dataTerminal" aria-label="Data terminal">
+                <div class="terminal-header">
+                    <h3 class="terminal-title">Data Terminal & Metrics</h3>
+                    <div class="terminal-status">
+                        <div class="status-indicator status-info" aria-hidden="true"></div>
+                        <span id="system-status-text">System Status: Initializing...</span>
+                    </div>
+                </div>
+
+                <div class="terminal-content-grid">
+                    <div class="data-grid" id="dataGrid">
+                        <div class="data-module">
+                            <div class="data-label">Test Cases</div>
+                            <div class="data-value" id="testCases">0</div>
+                        </div>
+                        <div class="data-module">
+                            <div class="data-label">API Endpoints</div>
+                            <div class="data-value" id="apiEndpoints">0</div>
+                        </div>
+                        <div class="data-module">
+                            <div class="data-label">System Architecture</div>
+                            <div class="data-value">Flask REST API</div>
+                        </div>
+                        <div class="data-module">
+                            <div class="data-label">ML Framework</div>
+                            <div class="data-value">LightGBM</div>
+                        </div>
+                        <div class="data-module">
+                            <div class="data-label">Lightcurve Processing</div>
+                            <div class="data-value">Lightkurve</div>
+                        </div>
+                        <div class="data-module">
+                            <div class="data-label">Data Processing</div>
+                            <div class="data-value">scikit-learn</div>
+                        </div>
+                    </div>
+
+                    <div class="terminal-console-panel">
+                        <div class="console-header">Activity Log</div>
+                        <div class="console-log-area" id="activity-log-area">
+                            <p class="log-message startup-log">[00:00:00] Initializing Exoplanet Hunter System...</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <section class="content-section hidden" id="confirmedPlanetsSection">
+            <h2 class="section-title">Confirmed Exoplanets Database</h2>
+            <p class="section-subtitle">A snapshot of the first 20 exoplanets processed by the system.</p>
+            <div id="planets-list-container">
+                <p class="log-message log-info">Loading confirmed planet data...</p>
+            </div>
+        </section>
+
+        <section class="content-section hidden" id="detailedStatsSection">
+            <h2 class="section-title">System & Model Statistics</h2>
+            <p class="section-subtitle">Performance, accuracy, and resource utilization.</p>
+            <div id="stats-data-container">
+                <p class="log-message log-info">Loading system statistics...</p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>
+            NASA Space Apps Challenge 2025 • Developed with Data Science skills from UNIVESP
+        </p>
+        <p class="footer-links">
+            <a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub</a> •
+            <a href="https://www.univesp.br" target="_blank" rel="noopener noreferrer">UNIVESP</a> •
+            <a href="https://exoplanets.nasa.gov" target="_blank" rel="noopener noreferrer">NASA Exoplanet Archive</a>
+        </p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

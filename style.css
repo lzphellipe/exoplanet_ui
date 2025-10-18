@@ -1,0 +1,1464 @@
+/* style.css
+   Refactored styles for Exoplanet Hunter
+   All comments and visible text in English
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700&family=Pathway+Gothic+One&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root{
+    --black: #0d0d0d;
+    --dark-gray: #1a1a1a;
+    --medium-gray: #2d2d2d;
+    --light-gray: #4a4a4a;
+    --gold: #d4af37;
+    --amber: #ff9500;
+    --copper: #b87333;
+    --white: #f5f5f5;
+    --off-white: #e0e0e0;
+    --glow: rgba(212, 175, 55, 0.6);
+}
+
+body{
+    font-family: 'Barlow', sans-serif;
+    background: var(--black);
+    color: var(--off-white);
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+/* Animated background - black hole visual */
+.space-background{
+    position: fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background: radial-gradient(ellipse at center, #1a1a1a 0%, #0d0d0d 50%, #000000 100%);
+    z-index:-1;
+    overflow:hidden;
+}
+
+/* Black hole core and accretion disk */
+.black-hole{
+    position:absolute;
+    top:50%;
+    left:50%;
+    width:800px;
+    height:800px;
+    transform: translate(-50%,-50%);
+    opacity:0.15;
+}
+
+.black-hole-core{
+    position:absolute;
+    top:50%;
+    left:50%;
+    width:150px;
+    height:150px;
+    transform: translate(-50%,-50%);
+    background: radial-gradient(circle, transparent 40%, rgba(212,175,55,0.1) 60%, transparent 100%);
+    border-radius:50%;
+    animation: pulse-core 4s ease-in-out infinite;
+}
+
+@keyframes pulse-core{
+    0%,100% { transform: translate(-50%,-50%) scale(1); opacity:0.3; }
+    50% { transform: translate(-50%,-50%) scale(1.1); opacity:0.5; }
+}
+
+.accretion-disk{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform: translate(-50%,-50%) rotate(0deg);
+    animation: rotate-disk 60s linear infinite;
+}
+
+@keyframes rotate-disk{
+    from { transform: translate(-50%,-50%) rotate(0deg); }
+    to { transform: translate(-50%,-50%) rotate(360deg); }
+}
+
+.disk-ring{
+    position:absolute;
+    top:50%;
+    left:50%;
+    border-radius:50%;
+    border:1px solid rgba(212,175,55,0.15);
+}
+
+.disk-ring:nth-child(1){
+    width:300px;
+    height:100px;
+    margin-left:-150px;
+    margin-top:-50px;
+    border-top-color: transparent;
+    border-bottom-color: rgba(212,175,55,0.25);
+}
+
+.disk-ring:nth-child(2){
+    width:400px;
+    height:133px;
+    margin-left:-200px;
+    margin-top:-66px;
+    border-top-color: transparent;
+    border-bottom-color: rgba(255,149,0,0.2);
+}
+
+.disk-ring:nth-child(3){
+    width:500px;
+    height:166px;
+    margin-left:-250px;
+    margin-top:-83px;
+    border-top-color: transparent;
+    border-bottom-color: rgba(184,115,51,0.15);
+}
+
+/* Dust particles floating across the viewport */
+.particles{
+    position:absolute;
+    width:100%;
+    height:100%;
+}
+
+.particle{
+    position:absolute;
+    width:1px;
+    height:1px;
+    background: rgba(212,175,55,0.5);
+    border-radius:50%;
+    animation: float 10s infinite ease-in-out;
+}
+
+@keyframes float{
+    0%,100% { transform: translateY(0) translateX(0); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateY(-100vh) translateX(50px); opacity:0; }
+}
+
+/* Header styling */
+header{
+    position:relative;
+    padding:2rem 4rem;
+    background: linear-gradient(180deg, rgba(26,26,26,0.9) 0%, transparent 100%);
+    border-bottom:1px solid rgba(212,175,55,0.2);
+    backdrop-filter: blur(10px);
+}
+
+.header-content{
+    display:flex;
+    justify-content: space-between;
+    align-items:center;
+    max-width:1400px;
+    margin:0 auto;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:1.5rem;
+}
+
+.logo-icon{
+    width:60px;
+    height:60px;
+    position:relative;
+}
+
+.orbit{
+    position:absolute;
+    border:2px solid var(--gold);
+    border-radius:50%;
+    opacity:0.6;
+}
+
+.orbit-1{
+    width:60px;
+    height:60px;
+    animation: rotate 10s linear infinite;
+}
+
+.orbit-2{
+    width:45px;
+    height:45px;
+    top:7.5px;
+    left:7.5px;
+    animation: rotate 7s linear infinite reverse;
+}
+
+@keyframes rotate{
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.planet-core{
+    position:absolute;
+    width:20px;
+    height:20px;
+    background: linear-gradient(135deg, var(--gold), var(--amber));
+    border-radius:50%;
+    top:50%;
+    left:50%;
+    transform: translate(-50%,-50%);
+    box-shadow: 0 0 20px var(--glow);
+}
+
+.logo h1{
+    font-family: 'Pathway Gothic One', sans-serif;
+    font-size:2rem;
+    font-weight:400;
+    letter-spacing:4px;
+    text-transform:uppercase;
+    color:var(--white);
+}
+
+/* Navigation */
+nav{
+    display:flex;
+    gap:3rem;
+}
+
+nav button{
+    font-family:'Barlow', sans-serif;
+    font-size:0.95rem;
+    font-weight:400;
+    color:var(--off-white);
+    background:none;
+    border:none;
+    cursor:pointer;
+    padding:0.5rem 0;
+    position:relative;
+    transition: all 0.3s ease;
+    text-transform:uppercase;
+    letter-spacing:2px;
+}
+
+nav button:hover{
+    color:var(--gold);
+}
+
+nav button::after{
+    content: '';
+    position:absolute;
+    bottom:0;
+    left:50%;
+    width:0;
+    height:1px;
+    background:var(--gold);
+    transition: all 0.3s ease;
+    transform: translateX(-50%);
+}
+
+nav button:hover::after{
+    width:100%;
+}
+
+/* Main container */
+.container{
+    max-width:1400px;
+    margin:0 auto;
+    padding:2rem 4rem;
+}
+
+/* Hero section */
+.hero{
+    text-align:center;
+    padding:5rem 0;
+    position:relative;
+}
+
+.hero-title{
+    font-family:'Pathway Gothic One', sans-serif;
+    font-size:4rem;
+    font-weight:400;
+    margin-bottom:1rem;
+    text-transform:uppercase;
+    letter-spacing:8px;
+    color:var(--white);
+    text-shadow: 0 0 30px rgba(212,175,55,0.3);
+}
+
+.hero-subtitle{
+    font-size:1.1rem;
+    color:var(--off-white);
+    max-width:700px;
+    margin:0 auto 3rem;
+    font-weight:300;
+    letter-spacing:1px;
+}
+
+/* Stats cards */
+.hero-stats{
+    display:flex;
+    justify-content:center;
+    gap:4rem;
+    margin-top:4rem;
+}
+
+.stat-card{
+    position:relative;
+    padding:2rem;
+}
+
+.stat-card::before{
+    content:'';
+    position:absolute;
+    top:0;
+    left:0;
+    right:0;
+    bottom:0;
+    border:1px solid rgba(212,175,55,0.3);
+    clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
+}
+
+.stat-value{
+    font-family:'Pathway Gothic One', sans-serif;
+    font-size:3.5rem;
+    font-weight:400;
+    color:var(--gold);
+    text-shadow: 0 0 20px var(--glow);
+    line-height:1;
+}
+
+.stat-label{
+    font-size:0.85rem;
+    color:var(--off-white);
+    text-transform:uppercase;
+    letter-spacing:3px;
+    margin-top:1rem;
+    font-weight:300;
+}
+
+/* Mission briefing */
+.mission-briefing{
+    background: linear-gradient(135deg, rgba(26,26,26,0.8) 0%, rgba(13,13,13,0.9) 100%);
+    border:1px solid rgba(212,175,55,0.2);
+    padding:3rem;
+    margin:3rem 0;
+    position:relative;
+    backdrop-filter: blur(10px);
+}
+
+.mission-briefing::before{
+    content:'';
+    position:absolute;
+    top:-1px;
+    left:30px;
+    right:30px;
+    height:1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.mission-briefing::after{
+    content:'';
+    position:absolute;
+    bottom:-1px;
+    left:30px;
+    right:30px;
+    height:1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.briefing-header{
+    display:flex;
+    align-items:center;
+    gap:1rem;
+    margin-bottom:2rem;
+}
+
+.briefing-icon{
+    width:40px;
+    height:40px;
+    border:2px solid var(--gold);
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:var(--gold);
+    font-size:1.2rem;
+}
+
+.briefing-title{
+    font-family:'Pathway Gothic One', sans-serif;
+    font-size:1.8rem;
+    color:var(--gold);
+    text-transform:uppercase;
+    letter-spacing:3px;
+}
+
+.briefing-content{
+    font-size:1.05rem;
+    line-height:1.8;
+    color:var(--off-white);
+    font-weight:300;
+}
+
+/* Action grid */
+.action-grid{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap:2rem;
+    margin:3rem 0;
+}
+
+.action-card{
+    background: linear-gradient(135deg, rgba(26,26,26,0.6) 0%, rgba(13,13,13,0.8) 100%);
+    border:1px solid rgba(212,175,55,0.2);
+    padding:2.5rem;
+    position:relative;
+    transition: all 0.4s ease;
+    cursor:pointer;
+    backdrop-filter: blur(5px);
+}
+
+.action-card:hover{
+    border-color: var(--gold);
+    box-shadow: 0 0 40px rgba(212,175,55,0.2);
+    transform: translateY(-5px);
+}
+
+.action-card::before{
+    content:'';
+    position:absolute;
+    top:-1px;
+    left:-1px;
+    width:0;
+    height:1px;
+    background: var(--gold);
+    transition: width 0.4s ease;
+}
+
+.action-card:hover::before{
+    width:50%;
+}
+
+.action-number{
+    font-family:'Pathway Gothic One', sans-serif;
+    font-size:4rem;
+    color: rgba(212,175,55,0.2);
+    line-height:1;
+    margin-bottom:1rem;
+}
+
+.action-title{
+    font-family:'Pathway Gothic One', sans-serif;
+    font-size:1.5rem;
+    color: var(--gold);
+    margin-bottom:1rem;
+    text-transform:uppercase;
+    letter-spacing:2px;
+}
+
+.action-description{
+    color: var(--off-white);
+    margin-bottom:2rem;
+    font-weight:300;
+    line-height:1.6;
+}
+
+.action-button{
+    font-family:'Barlow', sans-serif;
+    font-size:0.9rem;
+    font-weight:500;
+    padding:0.8rem 2rem;
+    background:transparent;
+    color:var(--gold);
+    border:1px solid var(--gold);
+    cursor:pointer;
+    text-transform:uppercase;
+    letter-spacing:2px;
+    transition: all 0.3s ease;
+    position:relative;
+    overflow:hidden;
+}
+
+.action-button::before{
+    content:'';
+    position:absolute;
+    top:0;
+    left:-100%;
+    width:100%;
+    height:100%;
+    background: var(--gold);
+    transition: left 0.3s ease;
+    z-index:-1;
+}
+
+.action-button:hover{
+    color: var(--black);
+}
+
+.action-button:hover::before{
+    left:0;
+}
+
+/* Data terminal */
+.data-terminal{
+    background: linear-gradient(135deg, rgba(26,26,26,0.9) 0%, rgba(13,13,13,0.95) 100%);
+    border:1px solid rgba(212,175,55,0.2);
+    padding:2.5rem;
+    margin:3rem 0;
+    backdrop-filter: blur(10px);
+}
+
+.terminal-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:2rem;
+    padding-bottom:1.5rem;
+    border-bottom:1px solid rgba(212,175,55,0.2);
+}
+
+.terminal-title{
+    font-family:'Pathway Gothic One', sans-serif;
+    font-size:1.5rem;
+    color:var(--gold);
+    text-transform:uppercase;
+    letter-spacing:3px;
+}
+
+.terminal-status{
+    display:flex;
+    align-items:center;
+    gap:0.8rem;
+    font-size:0.85rem;
+    color:var(--off-white);
+    text-transform:uppercase;
+    letter-spacing:2px;
+}
+
+.status-indicator{
+    width:8px;
+    height:8px;
+    background:var(--gold);
+    border-radius:50%;
+    box-shadow: 0 0 10px var(--glow);
+    animation: pulse-status 2s ease-in-out infinite;
+}
+
+@keyframes pulse-status{
+    0%,100% { opacity:1; }
+    50% { opacity:0.4; }
+}
+
+/* Loading animation */
+.loading{
+    display:none;
+    text-align:center;
+    padding:3rem;
+}
+
+.loading.active{
+    display:block;
+}
+
+.loading-spinner{
+    width:60px;
+    height:60px;
+    margin:0 auto 1.5rem;
+    border:2px solid rgba(212,175,55,0.2);
+    border-top:2px solid var(--gold);
+    border-radius:50%;
+    animation: spin 1.5s linear infinite;
+}
+
+@keyframes spin{
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.loading-text{
+    color:var(--gold);
+    font-size:0.9rem;
+    text-transform:uppercase;
+    letter-spacing:3px;
+}
+
+/* Data grid modules */
+.data-grid{
+    display:grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap:1.5rem;
+}
+
+.data-module{
+    background: rgba(13,13,13,0.5);
+    border-left:2px solid var(--gold);
+    padding:1.5rem;
+    position:relative;
+}
+
+.data-module::after{
+    content:'';
+    position:absolute;
+    top:0;
+    right:0;
+    width:30px;
+    height:30px;
+    border-top:1px solid rgba(212,175,55,0.3);
+    border-right:1px solid rgba(212,175,55,0.3);
+}
+
+.data-label{
+    font-size:0.75rem;
+    color:var(--light-gray);
+    text-transform:uppercase;
+    letter-spacing:2px;
+    margin-bottom:0.5rem;
+}
+
+.data-value{
+    font-family:'Pathway Gothic One', sans-serif;
+    font-size:1.4rem;
+    color:var(--gold);
+    letter-spacing:1px;
+}
+
+/* Footer */
+footer{
+    text-align:center;
+    padding:3rem 2rem;
+    margin-top:5rem;
+    border-top:1px solid rgba(212,175,55,0.2);
+    color:var(--light-gray);
+    font-size:0.9rem;
+}
+
+footer a{
+    color:var(--gold);
+    text-decoration:none;
+    transition: color 0.3s ease;
+}
+
+footer a:hover{
+    color:var(--amber);
+}
+
+/* Responsive adjustments */
+@media (max-width:768px){
+    header, .container{
+        padding:1rem 2rem;
+    }
+
+    .hero-title{
+        font-size:2.5rem;
+    }
+
+    .hero-stats{
+        flex-direction:column;
+        gap:2rem;
+    }
+
+    nav{
+        flex-direction:column;
+        gap:1rem;
+    }
+
+    .action-grid{
+        grid-template-columns:1fr;
+    }
+}
+/* --- DATA TERMINAL IMPROVEMENTS --- */
+
+/* Ensures the console takes up the space next to the data grid */
+.terminal-content-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr; /* 2 parts for data, 1 part for console */
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+/* Styles for the Console Panel */
+.terminal-console-panel {
+    background: var(--dark-gray);
+    border: 1px solid var(--medium-gray);
+    display: flex;
+    flex-direction: column;
+    min-height: 300px;
+}
+
+.console-header {
+    background: var(--medium-gray);
+    padding: 0.75rem 1rem;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--gold);
+    border-bottom: 1px solid var(--medium-gray);
+}
+
+.console-log-area {
+    flex-grow: 1;
+    overflow-y: auto; /* Enable scrolling */
+    padding: 1rem;
+    font-family: 'Consolas', 'Monospace';
+    font-size: 0.9rem;
+    color: var(--off-white);
+    background: #000000; /* True black for terminal feel */
+}
+
+.log-message {
+    margin-bottom: 0.2rem;
+    white-space: pre-wrap; /* Respects line breaks */
+}
+
+/* Log Type Styling */
+.log-error {
+    color: #ff5555; /* Red */
+    font-weight: bold;
+}
+.log-success {
+    color: #50fa7b; /* Green */
+}
+.log-info {
+    color: #8be9fd; /* Cyan */
+}
+.startup-log {
+    color: var(--gold);
+}
+
+/* Status Indicator Styling */
+.status-indicator {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-right: 0.5rem;
+    animation: pulse 1.5s infinite;
+}
+
+.status-info {
+    background: var(--amber); /* Yellow/Amber for loading/processing */
+}
+.status-success {
+    background: #50fa7b; /* Green for online/ready */
+}
+.status-error {
+    background: #ff5555; /* Red for errors/offline */
+    animation: none;
+}
+.terminal-status span {
+    color: var(--off-white);
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(255, 149, 0, 0.4); }
+    70% { box-shadow: 0 0 0 10px rgba(255, 149, 0, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(255, 149, 0, 0); }
+}
+
+/* Adjust for smaller screens */
+@media (max-width: 900px) {
+    .terminal-content-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* --- DATA TERMINAL LOG STYLES --- */
+/* Certifique-se de que as variáveis de cor (var(--dark-gray), etc.) já estão definidas no seu :root */
+
+/* 1. Log Console Layout */
+.terminal-content-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr; /* 2 partes para dados, 1 parte para console */
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.terminal-console-panel {
+    background: var(--dark-gray);
+    border: 1px solid var(--medium-gray);
+    display: flex;
+    flex-direction: column;
+    min-height: 350px; /* Garante altura mínima para o console */
+}
+
+.console-header {
+    background: var(--medium-gray);
+    padding: 0.75rem 1rem;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--gold);
+    border-bottom: 1px solid var(--medium-gray);
+}
+
+.console-log-area {
+    flex-grow: 1;
+    overflow-y: auto; /* Permite scroll para os logs em tempo real */
+    padding: 1rem;
+    font-family: 'Consolas', 'Monospace';
+    font-size: 0.9rem;
+    color: var(--off-white);
+    background: #000000; /* Preto puro para efeito de terminal */
+    line-height: 1.4;
+}
+
+.log-message {
+    margin-bottom: 0.2rem;
+    white-space: pre-wrap;
+}
+
+/* 2. Log Type Styling (Cores do console) */
+.log-error {
+    color: #ff5555; /* Vermelho para erros */
+    font-weight: bold;
+}
+.log-success {
+    color: #50fa7b; /* Verde para sucesso */
+}
+.log-info {
+    color: #8be9fd; /* Ciano para informação */
+}
+.log-message.startup-log {
+    color: var(--gold); /* Dourado para mensagens iniciais/críticas */
+}
+
+/* 3. Status Indicator Styling */
+.terminal-status {
+    display: flex;
+    align-items: center;
+}
+.status-indicator {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-right: 0.5rem;
+    animation: none; /* Default off */
+}
+
+.status-info {
+    background: var(--amber); /* Amarelo/Âmbar para processamento */
+    animation: pulse 1.5s infinite; /* Pulsa enquanto estiver processando */
+}
+.status-success {
+    background: #50fa7b; /* Verde para online/ready */
+    animation: none;
+}
+.status-error {
+    background: #ff5555; /* Vermelho para erros/offline */
+    animation: none;
+}
+
+/* Animação de Pulsar */
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(255, 149, 0, 0.4); }
+    70% { box-shadow: 0 0 0 10px rgba(255, 149, 0, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(255, 149, 0, 0); }
+}
+
+/* 4. Media Query */
+@media (max-width: 900px) {
+    .terminal-content-grid {
+        grid-template-columns: 1fr;
+    }
+}
+/* --- ADIÇÕES NECESSÁRIAS NO style.css --- */
+
+/* Esconde todas as seções por padrão (exceto a primeira que será exibida via JS) */
+.content-section.hidden {
+    display: none !important;
+}
+
+/* Estilos para a lista de planetas */
+.section-title {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+    color: var(--white);
+    letter-spacing: 2px;
+}
+
+.section-subtitle {
+    font-size: 1rem;
+    color: var(--light-gray);
+    margin-bottom: 2rem;
+}
+
+.planet-list-grid {
+    display: grid;
+    /* Adaptação: 3 colunas em telas grandes */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+    gap: 1rem;
+    list-style: none;
+    padding: 0;
+}
+
+.planet-item {
+    background: rgba(13,13,13,0.5); /* var(--dark-gray) */
+    border-left: 3px solid var(--copper); /* Exemplo de cor */
+    padding: 1rem;
+    font-size: 0.95rem;
+    transition: transform 0.2s;
+}
+
+.planet-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.planet-name {
+    font-size: 1.2rem;
+    color: var(--gold);
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+    font-family: 'Pathway Gothic One', sans-serif;
+}
+
+.planet-details {
+    color: var(--off-white);
+}
+
+.detail-label {
+    font-weight: bold;
+    color: var(--light-gray);
+}
+
+/* Estilos para o grid de estatísticas detalhadas (Stats Section) */
+.wide-grid {
+    /* Garante que o grid de estatísticas ocupe a largura completa */
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); 
+}
+
+/* --- ADIÇÃO NECESSÁRIA NO style.css --- */
+
+/* Estilos para o terminal exibido na seção Mission (Mission Terminal) */
+.mission-terminal {
+    margin-top: 4rem;
+    padding-bottom: 2rem;
+    /* Remove a borda inferior para integrá-lo melhor ao fundo */
+    border-bottom: none !important;
+}
+
+/* Garante que o grid de métricas não tenha o console de logs na seção Mission */
+.mission-terminal .terminal-content-grid {
+    grid-template-columns: 1fr; /* Ocupa a largura total */
+    gap: 0;
+    margin-top: 1rem;
+}
+
+/* Esconde o painel de console na seção Mission (caso o HTML tenha sido copiado integralmente) */
+.mission-terminal .terminal-console-panel {
+    display: none;
+}
+
+/* Ajusta o grid de logs para ocupar apenas uma coluna na seção System Logs */
+.terminal-content-grid.single-column {
+    grid-template-columns: 1fr;
+}
+/* --- ESTILOS CRUCIAIS PARA O NOVO LAYOUT NO style.css --- */
+
+/* Esconde todas as seções de conteúdo por padrão, exceto a que é mostrada via JS */
+.content-section.hidden {
+    display: none !important;
+}
+
+/* Estilos para o terminal exibido na seção Mission */
+.mission-terminal {
+    margin-top: 4rem;
+    padding-bottom: 2rem;
+    border-bottom: none;
+}
+
+/* Garante que o grid de métricas e console fiquem lado a lado */
+.terminal-content-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr; /* 2 partes para dados, 1 parte para console */
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+/* Estilos para o painel de log */
+.terminal-console-panel {
+    background: var(--dark-gray);
+    border: 1px solid var(--medium-gray);
+    display: flex;
+    flex-direction: column;
+    min-height: 350px; 
+}
+/* ... (Incluir todos os estilos de .console-header, .console-log-area, .log-message, .status-indicator, etc., das etapas anteriores) ... */
+
+/* Media Query para telas menores */
+@media (max-width: 900px) {
+    .terminal-content-grid {
+        /* Empilha métricas e logs verticalmente em telas pequenas */
+        grid-template-columns: 1fr; 
+    }
+}
+
+/* --- ESTILOS CRUCIAIS PARA O NOVO LAYOUT NO style.css --- */
+
+/* Esconde todas as seções de conteúdo por padrão, exceto a que é mostrada via JS */
+.content-section.hidden {
+    display: none !important;
+}
+
+/* Estilos para o Action Grid (Ações) */
+.action-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-top: 4rem; /* Separa o Action Grid do Briefing */
+    padding-bottom: 2rem;
+}
+
+/* Estilos para o terminal exibido na seção Mission (Mission Terminal) */
+.data-terminal.mission-terminal {
+    margin-top: 5rem; /* Separa o Terminal do Action Grid */
+    padding-bottom: 2rem;
+    border-top: 1px solid var(--medium-gray);
+}
+
+/* Garante que o grid de métricas e console fiquem lado a lado */
+.terminal-content-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr; /* 2 partes para dados, 1 parte para console */
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+/* Estilos para o painel de log */
+.terminal-console-panel {
+    background: var(--dark-gray);
+    border: 1px solid var(--medium-gray);
+    display: flex;
+    flex-direction: column;
+    min-height: 350px; 
+}
+
+
+/* style.css
+   Refactored styles for Exoplanet Hunter
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700&family=Pathway+Gothic+One&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root{
+    --black: #0d0d0d;
+    --dark-gray: #1a1a1a;
+    --medium-gray: #2d2d2d;
+    --light-gray: #4a4a4a;
+    --gold: #d4af37;
+    --amber: #ff9500;
+    --copper: #b87333;
+    --white: #f5f5f5;
+    --off-white: #e0e0e0;
+    --glow: rgba(212, 175, 55, 0.6);
+    --log-success: #6cff6c; /* Nova cor para sucesso */
+    --log-error: #ff5c5c;   /* Nova cor para erro */
+    --log-info: #5cc8ff;    /* Nova cor para info */
+}
+
+body{
+    font-family: 'Barlow', sans-serif;
+    background: var(--black);
+    color: var(--off-white);
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+/* Base Layout and Container */
+.container{
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+    position: relative;
+    z-index: 10;
+}
+
+/* Header and Navigation (omitted for brevity, assume correct) */
+
+/* Content Sections */
+.content-section {
+    padding-top: 5rem;
+    padding-bottom: 3rem;
+    min-height: 60vh;
+}
+
+.content-section.hidden {
+    display: none !important;
+}
+
+/* Hero Section (omitted for brevity, assume correct) */
+
+/* Briefing Section (omitted for brevity, assume correct) */
+
+/* Action Grid (Ações) */
+.action-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-top: 4rem; 
+    padding-bottom: 2rem;
+}
+
+/* Data Terminal (Geral) */
+.data-terminal {
+    margin-top: 5rem; 
+    padding-bottom: 2rem;
+    border-top: 1px solid var(--medium-gray);
+}
+
+.terminal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.terminal-title {
+    font-size: 1.5rem;
+    color: var(--white);
+}
+
+.terminal-status {
+    display: flex;
+    align-items: center;
+}
+
+.status-indicator {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-right: 8px;
+    animation: pulse 1.5s infinite;
+}
+.status-success { background-color: var(--log-success); }
+.status-error { background-color: var(--log-error); }
+.status-info { background-color: var(--log-info); }
+
+/* Grid de Métricas e Console */
+.terminal-content-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr; /* 2 partes para dados, 1 parte para console */
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+/* Estilos para o CONSOLE DE LOGS (Garante o Efeito Tempo Real) */
+.terminal-console-panel {
+    background: var(--black); /* Fundo muito escuro para o console */
+    border: 1px solid var(--medium-gray);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden; /* Importante para conter o log-area */
+    min-height: 350px;
+}
+
+.console-header {
+    background: var(--dark-gray);
+    padding: 0.5rem 1rem;
+    font-size: 0.8rem;
+    color: var(--gold);
+    border-bottom: 1px solid var(--medium-gray);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.console-log-area {
+    /* CHAVE PARA LOGS EM TEMPO REAL: altura fixa e rolagem */
+    flex-grow: 1; 
+    padding: 1rem;
+    font-family: monospace;
+    font-size: 0.85rem;
+    overflow-y: auto; 
+    scroll-behavior: smooth; /* Opcional, mas melhora a rolagem */
+}
+
+.log-message {
+    margin: 0;
+    line-height: 1.4;
+    padding: 2px 0;
+    white-space: pre-wrap;
+}
+
+/* Cores de Log */
+.log-message.log-info { color: var(--log-info); }
+.log-message.log-success { color: var(--log-success); }
+.log-message.log-error { color: var(--log-error); font-weight: bold; }
+.log-message.log-startup-log { color: var(--white); }
+
+/* Media Query para telas menores (mantida) */
+@media (max-width: 900px) {
+    .terminal-content-grid {
+        grid-template-columns: 1fr; 
+    }
+}
+/* ... (Incluir todos os estilos de log, status, e responsividade das etapas anteriores) ... */
+
+/* style.css
+   Estilos finais para o projeto Exoplanet Hunter
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700&family=Pathway+Gothic+One&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root{
+    --black: #0d0d0d;
+    --dark-gray: #1a1a1a;
+    --medium-gray: #2d2d2d;
+    --light-gray: #4a4a4a;
+    --gold: #d4af37;
+    --amber: #ff9500;
+    --copper: #b87333;
+    --white: #f5f5f5;
+    --off-white: #e0e0e0;
+    --glow: rgba(212, 175, 55, 0.6);
+    --log-success: #6cff6c; /* Verde para sucesso */
+    --log-error: #ff5c5c;   /* Vermelho para erro */
+    --log-info: #5cc8ff;    /* Azul claro para info */
+}
+
+body{
+    font-family: 'Barlow', sans-serif;
+    background: var(--black);
+    color: var(--off-white);
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+/* Base Layout and Container */
+.container{
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+    position: relative;
+    z-index: 10;
+}
+
+/* Header and Navigation */
+/* ... (Seus estilos de header aqui) ... */
+
+/* Content Sections */
+.content-section {
+    padding-top: 5rem;
+    padding-bottom: 3rem;
+    min-height: 60vh;
+}
+
+.content-section.hidden {
+    display: none !important;
+}
+
+/* Hero Section (Principais Estatísticas) */
+/* ... (Seus estilos de hero-stats e stat-card aqui) ... */
+
+/* Briefing Section */
+.mission-briefing {
+    background: var(--dark-gray);
+    padding: 2rem;
+    border-left: 5px solid var(--gold);
+    margin-top: 2rem;
+}
+
+/* Action Grid (Ações - Botões) */
+.action-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-top: 4rem; 
+    padding-bottom: 2rem;
+}
+
+/* --- 7. Data Terminal (Metrics and Console) --- */
+
+.data-terminal{
+    background: linear-gradient(135deg, rgba(26,26,26,0.9) 0%, rgba(13,13,13,0.95) 100%);
+    border:1px solid rgba(212,175,55,0.2);
+    padding:2.5rem;
+    margin:3rem 0;
+    backdrop-filter: blur(10px);
+}
+.terminal-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:2rem;
+    padding-bottom:1.5rem;
+    border-bottom:1px solid rgba(212,175,55,0.2);
+}
+
+/* Status Indicator */
+.terminal-status{
+    display:flex;
+    align-items:center;
+    gap:0.8rem;
+    font-size:0.85rem;
+    text-transform:uppercase;
+    letter-spacing:2px;
+}
+.status-indicator{
+    width:8px;
+    height:8px;
+    border-radius:50%;
+    box-shadow: 0 0 10px var(--glow);
+    animation: pulse-status 2s ease-in-out infinite;
+}
+.status-success { background: var(--log-success); animation: none; }
+.status-error { background: var(--log-error); animation: none; }
+.status-info { background: var(--amber); }
+
+/* Data Grid (Metrics) Layout */
+.terminal-content-grid {
+    display: grid;
+    /* CHAVE: 2/3 para Métricas, 1/3 para Logs */
+    grid-template-columns: 2fr 1fr; 
+    gap: 2rem;
+    margin-top: 2rem;
+}
+.data-grid{
+    display:grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap:1.5rem;
+}
+.data-module{
+    background: rgba(13,13,13,0.5);
+    border-left:2px solid var(--gold);
+    padding:1.5rem;
+    position:relative;
+}
+.data-value{
+    font-family:'Pathway Gothic One', sans-serif;
+    font-size:1.4rem;
+    color:var(--gold);
+}
+
+
+/* --- LOG CONSOLE (VISIBILIDADE E ROLAGEM GARANTIDAS) --- */
+.terminal-console-panel {
+    background: var(--black); 
+    border: 1px solid var(--gold); 
+    display: flex;
+    flex-direction: column; /* Organiza o conteúdo verticalmente */
+    overflow: hidden; 
+    min-height: 350px; /* Garante altura para ser visível */
+}
+
+.console-header {
+    background: var(--dark-gray);
+    padding: 0.75rem 1rem;
+    font-size: 0.85rem;
+    color: var(--gold);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    border-bottom: 1px solid var(--gold);
+    flex-shrink: 0; /* Impede que o cabeçalho encolha */
+}
+
+.console-log-area {
+    flex-grow: 1; /* Ocupa todo o espaço restante do painel */
+    overflow-y: auto; /* Habilita a rolagem para logs em tempo real */
+    padding: 1rem;
+    font-family: 'Consolas', 'Monospace';
+    font-size: 0.9rem;
+    color: var(--off-white);
+    line-height: 1.4;
+    scroll-behavior: smooth;
+}
+
+.log-message {
+    margin: 0;
+    padding: 2px 0;
+    white-space: pre-wrap;
+}
+
+/* Cores do Console */
+.log-message.log-error { color: var(--log-error); font-weight: bold; }
+.log-message.log-success { color: var(--log-success); }
+.log-message.log-info { color: var(--log-info); }
+.log-message.startup-log { color: var(--gold); }
+
+
+/* --- 8. Other Utility Styles (Planet Lists, Loading) --- */
+.planet-list-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+    gap: 1rem;
+    list-style: none;
+    padding: 0;
+}
+.planet-name {
+    font-family: 'Pathway Gothic One', sans-serif;
+    color: var(--gold);
+}
+
+.loading{ display:none; text-align:center; padding:3rem; }
+.loading.active{ display:block; }
+.loading-spinner{ /* ... (spinner styles omitted) ... */ }
+
+
+/* --- 9. Footer --- */
+footer{
+    text-align:center;
+    padding:3rem 2rem;
+    margin-top:5rem;
+    border-top:1px solid rgba(212,175,55,0.2);
+    color:var(--light-gray);
+    font-size:0.9rem;
+}
+
+
+/* --- 10. Responsiveness --- */
+
+@media (max-width: 900px) {
+    /* Em telas menores, empilha métricas e logs */
+    .terminal-content-grid {
+        grid-template-columns: 1fr; 
+    }
+}
+@media (max-width:768px){
+    header, .container{
+        padding:1rem 2rem;
+    }
+    .hero-title{
+        font-size:2.5rem;
+    }
+    .hero-stats{
+        flex-direction:column;
+        gap:2rem;
+    }
+    nav{
+        flex-direction:column;
+        gap:1rem;
+    }
+    .action-grid{
+        grid-template-columns:1fr;
+    }
+}
+
+
+/* --- 11. Keyframes --- */
+@keyframes rotate{ /* for logo */
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+@keyframes pulse-status{
+    0%,100% { opacity:1; }
+    50% { opacity:0.4; }
+}
+@keyframes float{ /* for particles */
+    0%,100% { transform: translateY(0) translateX(0); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateY(-100vh) translateX(50px); opacity:0; }
+}
